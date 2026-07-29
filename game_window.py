@@ -1,3 +1,5 @@
+import random
+
 import pygame as pg
 from kingdom import Kingdom
 
@@ -39,6 +41,9 @@ attack_buttons = {
     "fight": pg.Rect(370, 390, 260, 45), 
     "negotiate": pg.Rect(370,450,260,45)
 }
+
+falling_numbers = []
+number_font = pg.font.SysFont("Arial", 26, bold=True)
 
 stats_panel = pg.Rect(20, 70, 300, 300)
 image_panel = pg.Rect(340, 70, 300, 300)
@@ -107,6 +112,20 @@ while running:
     title = title_font.render("King of the Dead", True, (220, 220, 190))
 
     screen.blit(title, (360, 15))
+
+    if random.random() < 0.3:
+        falling_numbers.append({
+            "x": random.randint(0, reso[0]),
+            "y": -20,
+            "speed": random.randint(2, 6)
+        })
+
+    for num in falling_numbers:
+        num["y"] += num["speed"]
+        text = number_font.render("67", True, (255, 215, 0))
+        screen.blit(text, (num["x"], num["y"]))
+
+    falling_numbers = [n for n in falling_numbers if n["y"] < reso[1] + 20]
 
     panel_color = (45, 35, 45)
     border_color = (150, 120, 80)
